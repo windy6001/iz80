@@ -28,6 +28,13 @@ pub trait Machine {
     /// Port out, from the CPU to the device. Sets a port value on
     /// the hosting device.
     fn port_out(&mut self, address: u16, value: u8);
+
+    fn get_irq_vector(&mut self) -> u8 {
+        0xff
+    }
+    fn set_irq_vector(&mut self ,_Value:u8 ) {
+        
+    }
 }
 
 /// A simple Machine implementation

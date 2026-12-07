@@ -104,7 +104,14 @@ impl Cpu {
                         env.state.cycle = env.state.cycle.wrapping_add(13);
                         env.subroutine_call(IRQ_ADDRESS);
                     },
-                    2 => panic!("Interrupt mode 2 not implemented"),
+                    2 => {
+                        let vector = env.sys.get_irq_vector();
+                        let high = env.state.reg.get8(Reg8::I) as u16;
+                        let table_addr = (high <<8)|(vector as u16);
+                        let target_addr = env.sys.peek16( table_addr);
+                        env.subroutine_call(target_addr);
+
+                    },
                     _ => panic!("Invalid interrupt mode")
                 }
             }
